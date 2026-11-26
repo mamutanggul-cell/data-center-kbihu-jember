@@ -36,6 +36,65 @@
       line-height: 1.5;
     }
 
+    /* Login Overlay */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      padding: 28px 24px;
+      border-top: 5px solid var(--accent);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-brand h1 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .login-brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .login-hint {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--primary-light);
+      border: 1px solid #b7e4c7;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+    }
+
+    .app-shell {
+      display: none;
+    }
+
+    body.authenticated .login-wrapper {
+      display: none;
+    }
+
+    body.authenticated .app-shell {
+      display: block;
+    }
+
     /* Running Text */
     .running-text-bar {
       background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--primary-dark));
@@ -84,6 +143,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
     .brand-title {
@@ -188,6 +254,8 @@
     }
 
     input[type="text"],
+    input[type="password"],
+    input[type="tel"],
     input[type="date"],
     input[type="number"],
     select {
@@ -379,7 +447,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 980px;
+      min-width: 1080px;
       font-size: 0.85rem;
     }
 
@@ -458,7 +526,8 @@
         width: 100%;
       }
 
-      .action-cell button {
+      .action-cell button,
+      .header-actions button {
         width: auto;
       }
     }
@@ -471,6 +540,7 @@
         font-size: 11pt;
       }
 
+      .login-wrapper,
       .running-text-bar,
       header,
       #formCard,
@@ -541,107 +611,223 @@
 </head>
 <body>
 
-  <!-- 5. RUNNING TEKS -->
-  <div class="running-text-bar" aria-label="Running Teks KBIHU Miftahul Ulum Jember">
-    <div class="running-track">
-      <span>KBIHU MIFTAHUL ULUM JEMBER</span>
-      <span>KBIHU MIFTAHUL ULUM JEMBER</span>
-      <span>KBIHU MIFTAHUL ULUM JEMBER</span>
-      <span>KBIHU MIFTAHUL ULUM JEMBER</span>
+  <!-- HALAMAN LOGIN -->
+  <div class="login-wrapper" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <h1>DATA CENTER KBIHU MIFTAHUL ULUM JEMBER</h1>
+        <p>Silakan masuk menggunakan Username &amp; Password petugas</p>
+      </div>
+
+      <div id="loginAlert" class="alert" role="alert"></div>
+
+      <form id="loginForm">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="loginUsername">Username <span class="req">*</span></label>
+          <input type="text" id="loginUsername" name="loginUsername" placeholder="Masukkan username" autocomplete="username" required />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="loginPassword">Password <span class="req">*</span></label>
+          <input type="password" id="loginPassword" name="loginPassword" placeholder="Masukkan password" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Masuk ke Data Center</button>
+      </form>
+
+      <div class="login-hint">
+        <strong>Akun Bawaan:</strong> Username: <code>admin</code> &bull; Password: <code>kbihu2026</code><br />
+        <small>(Anda dapat mengubah username &amp; password langsung di bagian <code>AUTH_CONFIG</code> pada kode).</small>
+      </div>
     </div>
   </div>
 
-  <!-- 1. HEADER APLIKASI -->
-  <header>
-    <div class="header-inner">
-      <div>
-        <div class="brand-title">DATA CENTER KBIHU MIFTAHUL ULUM JEMBER</div>
-        <div class="brand-subtitle">Sistem Pendataan Jamaah, Setoran Bank &amp; Kelengkapan Dokumen</div>
-      </div>
-      <div class="status-badge" id="draftStatus">
-        Progres tersimpan otomatis
+  <!-- APLIKASI UTAMA -->
+  <div class="app-shell" id="appShell">
+    <!-- RUNNING TEKS -->
+    <div class="running-text-bar" aria-label="Running Teks KBIHU Miftahul Ulum Jember">
+      <div class="running-track">
+        <span>KBIHU MIFTAHUL ULUM JEMBER</span>
+        <span>KBIHU MIFTAHUL ULUM JEMBER</span>
+        <span>KBIHU MIFTAHUL ULUM JEMBER</span>
+        <span>KBIHU MIFTAHUL ULUM JEMBER</span>
       </div>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- FORM INPUT DATA & SIMPAN PROGRES -->
-    <section class="card" id="formCard">
-      <div class="card-header">
-        <h2 class="card-title" id="formTitle">Form Input Data Jamaah</h2>
-        <div class="progress-info" id="progressCounter">Terisi: 0 / 12 field utama</div>
+    <!-- HEADER APLIKASI -->
+    <header>
+      <div class="header-inner">
+        <div>
+          <div class="brand-title">DATA CENTER KBIHU MIFTAHUL ULUM JEMBER</div>
+          <div class="brand-subtitle">Sistem Pendataan Jamaah, Setoran Bank &amp; Kelengkapan Dokumen</div>
+        </div>
+        <div class="header-actions">
+          <div class="status-badge" id="draftStatus">
+            Progres tersimpan otomatis
+          </div>
+          <button type="button" class="btn-secondary btn-sm" id="btnLogout">Logout</button>
+        </div>
       </div>
+    </header>
 
-      <div id="alertBox" class="alert" role="alert"></div>
+    <main class="container">
+      <!-- FORM INPUT DATA & SIMPAN PROGRES -->
+      <section class="card" id="formCard">
+        <div class="card-header">
+          <h2 class="card-title" id="formTitle">Form Input Data Jamaah</h2>
+          <div class="progress-info" id="progressCounter">Progres pengisian: 0 / 14 bagian (Dokumen: 0/4)</div>
+        </div>
 
-      <form id="jamaahForm" novalidate>
-        <input type="hidden" id="editId" value="" />
+        <div id="alertBox" class="alert" role="alert"></div>
 
-        <div class="section-label">Identitas &amp; Tanggal Pendaftaran</div>
-        <div class="grid">
-          <div class="form-group">
-            <label for="tglPendaftaran">Tanggal Pendaftaran <span class="req">*</span></label>
-            <input type="date" id="tglPendaftaran" name="tglPendaftaran" required />
+        <form id="jamaahForm" novalidate>
+          <input type="hidden" id="editId" value="" />
+
+          <div class="section-label">Identitas &amp; Tanggal Pendaftaran</div>
+          <div class="grid">
+            <div class="form-group">
+              <label for="tglPendaftaran">Tanggal Pendaftaran <span class="req">*</span></label>
+              <input type="date" id="tglPendaftaran" name="tglPendaftaran" required />
+            </div>
+
+            <div class="form-group">
+              <label for="namaJamaah">Nama Jamaah <span class="req">*</span></label>
+              <input type="text" id="namaJamaah" name="namaJamaah" placeholder="Masukkan nama lengkap jamaah" required />
+            </div>
+
+            <div class="form-group">
+              <label for="noHp">Nomor HP / WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="noHp" name="noHp" placeholder="Contoh: 081234567890" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tglLahir">Tanggal Lahir <span class="req">*</span></label>
+              <input type="date" id="tglLahir" name="tglLahir" required />
+            </div>
+
+            <div class="form-group">
+              <label for="umur">Umur (Tahun)</label>
+              <input type="number" id="umur" name="umur" min="0" max="130" placeholder="Otomatis dari tgl lahir" />
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="namaJamaah">Nama Jamaah <span class="req">*</span></label>
-            <input type="text" id="namaJamaah" name="namaJamaah" placeholder="Masukkan nama lengkap jamaah" required />
+          <div class="section-label">Alamat Lengkap Jamaah</div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="dusun">Dusun <span class="req">*</span></label>
+              <input type="text" id="dusun" name="dusun" placeholder="Contoh: Dusun Krajan" required />
+            </div>
+
+            <div class="form-group">
+              <label for="rt">RT <span class="req">*</span></label>
+              <input type="text" id="rt" name="rt" placeholder="Contoh: 001" required />
+            </div>
+
+            <div class="form-group">
+              <label for="rw">RW <span class="req">*</span></label>
+              <input type="text" id="rw" name="rw" placeholder="Contoh: 002" required />
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="tglLahir">Tanggal Lahir <span class="req">*</span></label>
-            <input type="date" id="tglLahir" name="tglLahir" required />
+          <div class="grid-3" style="margin-top: 14px;">
+            <div class="form-group">
+              <label for="desa">Desa / Kelurahan <span class="req">*</span></label>
+              <input type="text" id="desa" name="desa" placeholder="Contoh: Sukorejo" required />
+            </div>
+
+            <div class="form-group">
+              <label for="kecamatan">Kecamatan <span class="req">*</span></label>
+              <input type="text" id="kecamatan" name="kecamatan" placeholder="Contoh: Sumbersari" required />
+            </div>
+
+            <div class="form-group">
+              <label for="kabupaten">Kabupaten <span class="req">*</span></label>
+              <input type="text" id="kabupaten" name="kabupaten" value="Jember" required />
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="umur">Umur (Tahun)</label>
-            <input type="number" id="umur" name="umur" min="0" max="130" placeholder="Otomatis dari tgl lahir" />
+          <div class="section-label">Bank Penerima Setoran Jamaah</div>
+          <div class="grid">
+            <div class="form-group">
+              <label for="namaBank">Nama Bank <span class="req">*</span></label>
+              <select id="namaBank" name="namaBank" required>
+                <option value="">-- Pilih Bank Penerima Setoran --</option>
+                <option value="Bank BSI (Bank Syariah Indonesia)">Bank BSI (Bank Syariah Indonesia)</option>
+                <option value="Bank Mandiri">Bank Mandiri</option>
+                <option value="Bank BRI">Bank BRI</option>
+                <option value="Bank BNI">Bank BNI</option>
+                <option value="Bank BCA">Bank BCA</option>
+                <option value="Bank Jatim">Bank Jatim</option>
+                <option value="Bank Muamalat">Bank Muamalat</option>
+                <option value="Bank Mega Syariah">Bank Mega Syariah</option>
+                <option value="Bank BTN">Bank BTN</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="noPorsi">Nomor Porsi</label>
+              <input type="text" id="noPorsi" name="noPorsi" placeholder="Contoh: 1300123456" />
+            </div>
+
+            <div class="form-group">
+              <label for="noRekening">No. Rekening / Virtual Account (Opsional)</label>
+              <input type="text" id="noRekening" name="noRekening" placeholder="Contoh: 7123456789" />
+            </div>
+          </div>
+
+          <div class="section-label">Kelengkapan Data</div>
+          <div class="checklist-grid">
+            <label class="check-item">
+              <input type="checkbox" id="docKtp" name="docKtp" />
+              <span>KTP</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="docKk" name="docKk" />
+              <span>KK</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="docAktaLahir" name="docAktaLahir" />
+              <span>AKTA LAHIR</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="docSuratNikah" name="docSuratNikah" />
+              <span>SURAT NIKAH</span>
+            </label>
+          </div>
+
+          <!-- INPUT DATA DAN SAVE + PRINT -->
+          <div class="btn-group">
+            <button type="submit" class="btn-primary" id="btnSave">Save Data Jamaah</button>
+            <button type="button" class="btn-secondary" id="btnResetDraft">Reset / Bersihkan Form</button>
+            <button type="button" class="btn-print" id="btnPrintAll">Print Semua Data</button>
+            <button type="button" class="btn-secondary" id="btnExportJson">Export Backup (JSON)</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- DAFTAR DATA JAMAAH TERSIMPAN -->
+      <section class="card" id="dataCard">
+        <div class="print-header">
+          <h1>DATA CENTER KBIHU MIFTAHUL ULUM JEMBER</h1>
+          <p id="printSubtitle">Rekapitulasi Data Pendaftaran Jamaah, Bank Setoran &amp; Kelengkapan Berkas</p>
+        </div>
+
+        <div class="card-header">
+          <h2 class="card-title">Daftar Data Jamaah Tersimpan</h2>
+          <div class="summary-pills">
+            <span class="pill" id="totalJamaahBadge">Total Jamaah: 0</span>
+            <span class="pill" id="lengkapBerkasBadge">Berkas Lengkap (4/4): 0</span>
           </div>
         </div>
 
-        <div class="section-label">Alamat Lengkap Jamaah</div>
-        <div class="grid-3">
-          <div class="form-group">
-            <label for="dusun">Dusun <span class="req">*</span></label>
-            <input type="text" id="dusun" name="dusun" placeholder="Contoh: Dusun Krajan" required />
+        <div class="toolbar">
+          <div class="form-group search-box">
+            <input type="text" id="searchInput" placeholder="Cari nama, no. HP, no. porsi, desa, kecamatan, atau bank..." />
           </div>
-
-          <div class="form-group">
-            <label for="rt">RT <span class="req">*</span></label>
-            <input type="text" id="rt" name="rt" placeholder="Contoh: 001" required />
-          </div>
-
-          <div class="form-group">
-            <label for="rw">RW <span class="req">*</span></label>
-            <input type="text" id="rw" name="rw" placeholder="Contoh: 002" required />
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-top: 14px;">
-          <div class="form-group">
-            <label for="desa">Desa / Kelurahan <span class="req">*</span></label>
-            <input type="text" id="desa" name="desa" placeholder="Contoh: Sukorejo" required />
-          </div>
-
-          <div class="form-group">
-            <label for="kecamatan">Kecamatan <span class="req">*</span></label>
-            <input type="text" id="kecamatan" name="kecamatan" placeholder="Contoh: Sumbersari" required />
-          </div>
-
-          <div class="form-group">
-            <label for="kabupaten">Kabupaten <span class="req">*</span></label>
-            <input type="text" id="kabupaten" name="kabupaten" value="Jember" required />
-          </div>
-        </div>
-
-        <div class="section-label">Bank Penerima Setoran Jamaah</div>
-        <div class="grid">
-          <div class="form-group">
-            <label for="namaBank">Nama Bank <span class="req">*</span></label>
-            <select id="namaBank" name="namaBank" required>
-              <option value="">-- Pilih Bank Penerima Setoran --</option>
-              <option value="Bank BSI (Bank Syariah Indonesia)">Bank BSI (Bank Syariah Indonesia)</option>
+          <div class="form-group" style="min-width: 190px;">
+            <select id="filterBank">
+              <option value="">Semua Bank</option>
+              <option value="Bank BSI (Bank Syariah Indonesia)">Bank BSI</option>
               <option value="Bank Mandiri">Bank Mandiri</option>
               <option value="Bank BRI">Bank BRI</option>
               <option value="Bank BNI">Bank BNI</option>
@@ -652,105 +838,48 @@
               <option value="Bank BTN">Bank BTN</option>
             </select>
           </div>
-
-          <div class="form-group">
-            <label for="noRekening">No. Rekening / Virtual Account (Opsional)</label>
-            <input type="text" id="noRekening" name="noRekening" placeholder="Contoh: 7123456789" />
-          </div>
         </div>
 
-        <div class="section-label">Kelengkapan Data</div>
-        <div class="checklist-grid">
-          <label class="check-item">
-            <input type="checkbox" id="docKtp" name="docKtp" />
-            <span>KTP</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="docKk" name="docKk" />
-            <span>KK</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="docAktaLahir" name="docAktaLahir" />
-            <span>AKTA LAHIR</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="docSuratNikah" name="docSuratNikah" />
-            <span>SURAT NIKAH</span>
-          </label>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Tgl Daftar</th>
+                <th>Nama Jamaah &amp; No. HP</th>
+                <th>Tgl Lahir / Umur</th>
+                <th>Alamat Lengkap</th>
+                <th>Bank Setoran &amp; No. Porsi</th>
+                <th>Kelengkapan Data</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="jamaahTableBody">
+              <tr>
+                <td colspan="8" class="empty-state">Belum ada data jamaah tersimpan. Silakan isi form di atas lalu klik <strong>Save Data Jamaah</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-
-        <!-- 7. INPUT DATA DAN SAVE + PRINT -->
-        <div class="btn-group">
-          <button type="submit" class="btn-primary" id="btnSave">Save Data Jamaah</button>
-          <button type="button" class="btn-secondary" id="btnResetDraft">Reset / Bersihkan Form</button>
-          <button type="button" class="btn-print" id="btnPrintAll">Print Semua Data</button>
-          <button type="button" class="btn-secondary" id="btnExportJson">Export Backup (JSON)</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- DAFTAR DATA JAMAAH TERSIMPAN -->
-    <section class="card" id="dataCard">
-      <div class="print-header">
-        <h1>DATA CENTER KBIHU MIFTAHUL ULUM JEMBER</h1>
-        <p id="printSubtitle">Rekapitulasi Data Pendaftaran Jamaah, Bank Setoran &amp; Kelengkapan Berkas</p>
-      </div>
-
-      <div class="card-header">
-        <h2 class="card-title">Daftar Data Jamaah Tersimpan</h2>
-        <div class="summary-pills">
-          <span class="pill" id="totalJamaahBadge">Total Jamaah: 0</span>
-          <span class="pill" id="lengkapBerkasBadge">Berkas Lengkap (4/4): 0</span>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div class="form-group search-box">
-          <input type="text" id="searchInput" placeholder="Cari nama, desa, kecamatan, atau bank..." />
-        </div>
-        <div class="form-group" style="min-width: 190px;">
-          <select id="filterBank">
-            <option value="">Semua Bank</option>
-            <option value="Bank BSI (Bank Syariah Indonesia)">Bank BSI</option>
-            <option value="Bank Mandiri">Bank Mandiri</option>
-            <option value="Bank BRI">Bank BRI</option>
-            <option value="Bank BNI">Bank BNI</option>
-            <option value="Bank BCA">Bank BCA</option>
-            <option value="Bank Jatim">Bank Jatim</option>
-            <option value="Bank Muamalat">Bank Muamalat</option>
-            <option value="Bank Mega Syariah">Bank Mega Syariah</option>
-            <option value="Bank BTN">Bank BTN</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Tgl Daftar</th>
-              <th>Nama Jamaah</th>
-              <th>Tgl Lahir / Umur</th>
-              <th>Alamat Lengkap</th>
-              <th>Bank Penerima Setoran</th>
-              <th>Kelengkapan Data</th>
-              <th class="no-print">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="jamaahTableBody">
-            <tr>
-              <td colspan="8" class="empty-state">Belum ada data jamaah tersimpan. Silakan isi form di atas lalu klik <strong>Save Data Jamaah</strong>.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script>
+    // Konfigurasi Login (bisa diubah sesuai kebutuhan)
+    const AUTH_CONFIG = {
+      username: "admin",
+      password: "kbihu2026"
+    };
+    const STORAGE_SESSION_KEY = "kbihu_miftahul_ulum_jember_auth_v1";
     const STORAGE_RECORDS_KEY = "kbihu_miftahul_ulum_jember_records_v1";
     const STORAGE_DRAFT_KEY = "kbihu_miftahul_ulum_jember_draft_v1";
+
+    const loginForm = document.getElementById("loginForm");
+    const loginUsernameInput = document.getElementById("loginUsername");
+    const loginPasswordInput = document.getElementById("loginPassword");
+    const loginAlert = document.getElementById("loginAlert");
+    const btnLogout = document.getElementById("btnLogout");
 
     const form = document.getElementById("jamaahForm");
     const editIdInput = document.getElementById("editId");
@@ -765,6 +894,7 @@
 
     const tglPendaftaranInput = document.getElementById("tglPendaftaran");
     const namaJamaahInput = document.getElementById("namaJamaah");
+    const noHpInput = document.getElementById("noHp");
     const tglLahirInput = document.getElementById("tglLahir");
     const umurInput = document.getElementById("umur");
     const dusunInput = document.getElementById("dusun");
@@ -774,6 +904,7 @@
     const kecamatanInput = document.getElementById("kecamatan");
     const kabupatenInput = document.getElementById("kabupaten");
     const namaBankInput = document.getElementById("namaBank");
+    const noPorsiInput = document.getElementById("noPorsi");
     const noRekeningInput = document.getElementById("noRekening");
 
     const docKtpInput = document.getElementById("docKtp");
@@ -787,6 +918,43 @@
     const totalJamaahBadge = document.getElementById("totalJamaahBadge");
     const lengkapBerkasBadge = document.getElementById("lengkapBerkasBadge");
     const printSubtitle = document.getElementById("printSubtitle");
+
+    function showLoginAlert(message) {
+      loginAlert.textContent = message;
+      loginAlert.className = "alert show alert-error";
+    }
+
+    function applyAuthState() {
+      const isLoggedIn = sessionStorage.getItem(STORAGE_SESSION_KEY) === "true";
+      if (isLoggedIn) {
+        document.body.classList.add("authenticated");
+      } else {
+        document.body.classList.remove("authenticated");
+      }
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = loginUsernameInput.value.trim();
+      const p = loginPasswordInput.value;
+
+      if (u === AUTH_CONFIG.username && p === AUTH_CONFIG.password) {
+        sessionStorage.setItem(STORAGE_SESSION_KEY, "true");
+        loginAlert.className = "alert";
+        loginPasswordInput.value = "";
+        applyAuthState();
+        showAlert(`Selamat datang, ${u}. Anda berhasil masuk ke Data Center.`, "success");
+      } else {
+        showLoginAlert("Username atau Password salah. Silakan coba kembali.");
+      }
+    });
+
+    btnLogout.addEventListener("click", () => {
+      sessionStorage.removeItem(STORAGE_SESSION_KEY);
+      loginUsernameInput.value = "";
+      loginPasswordInput.value = "";
+      applyAuthState();
+    });
 
     function showAlert(message, type = "success") {
       alertBox.textContent = message;
@@ -832,6 +1000,7 @@
         id: editIdInput.value || "JM-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
         tglPendaftaran: tglPendaftaranInput.value,
         namaJamaah: namaJamaahInput.value.trim(),
+        noHp: noHpInput.value.trim(),
         tglLahir: tglLahirInput.value,
         umur: umurInput.value !== "" ? Number(umurInput.value) : "",
         dusun: dusunInput.value.trim(),
@@ -841,6 +1010,7 @@
         kecamatan: kecamatanInput.value.trim(),
         kabupaten: kabupatenInput.value.trim(),
         namaBank: namaBankInput.value,
+        noPorsi: noPorsiInput.value.trim(),
         noRekening: noRekeningInput.value.trim(),
         kelengkapan: {
           ktp: docKtpInput.checked,
@@ -856,6 +1026,7 @@
       const mainFields = [
         tglPendaftaranInput.value,
         namaJamaahInput.value.trim(),
+        noHpInput.value.trim(),
         tglLahirInput.value,
         umurInput.value,
         dusunInput.value.trim(),
@@ -864,7 +1035,8 @@
         desaInput.value.trim(),
         kecamatanInput.value.trim(),
         kabupatenInput.value.trim(),
-        namaBankInput.value
+        namaBankInput.value,
+        noPorsiInput.value.trim()
       ];
       const docsChecked = [
         docKtpInput.checked,
@@ -874,18 +1046,19 @@
       ].filter(Boolean).length;
 
       const filledMain = mainFields.filter(Boolean).length;
-      const totalSteps = mainFields.length + 1; // +1 untuk kelompok kelengkapan data
+      const totalSteps = mainFields.length + 1;
       const completedSteps = filledMain + (docsChecked > 0 ? 1 : 0);
 
       progressCounter.textContent = `Progres pengisian: ${completedSteps} / ${totalSteps} bagian (Dokumen: ${docsChecked}/4)`;
     }
 
-    // 8. SIMPAN PROGRES PENGINPUTAN DATA SECARA OTOMATIS
+    // SIMPAN PROGRES PENGINPUTAN DATA SECARA OTOMATIS
     function saveDraftProgress() {
       const draft = {
         editId: editIdInput.value,
         tglPendaftaran: tglPendaftaranInput.value,
         namaJamaah: namaJamaahInput.value,
+        noHp: noHpInput.value,
         tglLahir: tglLahirInput.value,
         umur: umurInput.value,
         dusun: dusunInput.value,
@@ -895,6 +1068,7 @@
         kecamatan: kecamatanInput.value,
         kabupaten: kabupatenInput.value,
         namaBank: namaBankInput.value,
+        noPorsi: noPorsiInput.value,
         noRekening: noRekeningInput.value,
         docKtp: docKtpInput.checked,
         docKk: docKkInput.checked,
@@ -922,6 +1096,7 @@
         editIdInput.value = draft.editId || "";
         if (draft.tglPendaftaran) tglPendaftaranInput.value = draft.tglPendaftaran;
         namaJamaahInput.value = draft.namaJamaah || "";
+        noHpInput.value = draft.noHp || "";
         tglLahirInput.value = draft.tglLahir || "";
         umurInput.value = draft.umur !== undefined && draft.umur !== "" ? draft.umur : calculateAge(draft.tglLahir, draft.tglPendaftaran);
         dusunInput.value = draft.dusun || "";
@@ -931,6 +1106,7 @@
         kecamatanInput.value = draft.kecamatan || "";
         kabupatenInput.value = draft.kabupaten || "Jember";
         namaBankInput.value = draft.namaBank || "";
+        noPorsiInput.value = draft.noPorsi || "";
         noRekeningInput.value = draft.noRekening || "";
         docKtpInput.checked = Boolean(draft.docKtp);
         docKkInput.checked = Boolean(draft.docKk);
@@ -967,6 +1143,7 @@
     function validateForm(data) {
       if (!data.tglPendaftaran) return "Tanggal Pendaftaran wajib diisi.";
       if (!data.namaJamaah) return "Nama Jamaah wajib diisi.";
+      if (!data.noHp) return "Nomor HP / WhatsApp wajib diisi.";
       if (!data.tglLahir) return "Tanggal Lahir wajib diisi.";
       if (!data.dusun) return "Dusun wajib diisi.";
       if (!data.rt) return "RT wajib diisi.";
@@ -1015,6 +1192,7 @@
         const matchesBank = !bankFilter || rec.namaBank === bankFilter;
         const haystack = [
           rec.namaJamaah,
+          rec.noHp,
           rec.dusun,
           rec.rt,
           rec.rw,
@@ -1022,6 +1200,7 @@
           rec.kecamatan,
           rec.kabupaten,
           rec.namaBank,
+          rec.noPorsi,
           rec.noRekening
         ].join(" ").toLowerCase();
         const matchesSearch = !keyword || haystack.includes(keyword);
@@ -1051,15 +1230,16 @@
       tableBody.innerHTML = filtered.map((rec, idx) => {
         const alamat = `Dsn. ${escapeHtml(rec.dusun)}, RT ${escapeHtml(rec.rt)} / RW ${escapeHtml(rec.rw)}, Ds. ${escapeHtml(rec.desa)}, Kec. ${escapeHtml(rec.kecamatan)}, Kab. ${escapeHtml(rec.kabupaten)}`;
         const umurText = rec.umur !== "" && rec.umur !== undefined ? `${escapeHtml(rec.umur)} th` : "-";
-        const bankText = rec.noRekening
-          ? `${escapeHtml(rec.namaBank)}<br><small style="color:#4b5563;">No. Rek: ${escapeHtml(rec.noRekening)}</small>`
-          : escapeHtml(rec.namaBank);
+        const hpText = rec.noHp ? `<br><small style="color:#4b5563;">HP/WA: ${escapeHtml(rec.noHp)}</small>` : "";
+        const porsiText = rec.noPorsi ? `<br><small style="color:#0f5132;font-weight:600;">No. Porsi: ${escapeHtml(rec.noPorsi)}</small>` : "";
+        const rekText = rec.noRekening ? `<br><small style="color:#4b5563;">No. Rek: ${escapeHtml(rec.noRekening)}</small>` : "";
+        const bankText = `${escapeHtml(rec.namaBank)}${porsiText}${rekText}`;
 
         return `
           <tr>
             <td>${idx + 1}</td>
             <td>${escapeHtml(formatDateId(rec.tglPendaftaran))}</td>
-            <td><strong>${escapeHtml(rec.namaJamaah)}</strong></td>
+            <td><strong>${escapeHtml(rec.namaJamaah)}</strong>${hpText}</td>
             <td>${escapeHtml(formatDateId(rec.tglLahir))}<br><small style="color:#4b5563;">Umur: ${umurText}</small></td>
             <td>${alamat}</td>
             <td>${bankText}</td>
@@ -1080,6 +1260,7 @@
       editIdInput.value = target.id;
       tglPendaftaranInput.value = target.tglPendaftaran || "";
       namaJamaahInput.value = target.namaJamaah || "";
+      noHpInput.value = target.noHp || "";
       tglLahirInput.value = target.tglLahir || "";
       umurInput.value = target.umur !== "" && target.umur !== undefined ? target.umur : calculateAge(target.tglLahir, target.tglPendaftaran);
       dusunInput.value = target.dusun || "";
@@ -1089,6 +1270,7 @@
       kecamatanInput.value = target.kecamatan || "";
       kabupatenInput.value = target.kabupaten || "Jember";
       namaBankInput.value = target.namaBank || "";
+      noPorsiInput.value = target.noPorsi || "";
       noRekeningInput.value = target.noRekening || "";
 
       docKtpInput.checked = Boolean(target.kelengkapan && target.kelengkapan.ktp);
@@ -1187,7 +1369,7 @@
       }
     });
 
-    // 6. PRINT DATA
+    // PRINT DATA
     btnPrintAll.addEventListener("click", () => {
       renderTable();
       window.print();
@@ -1208,6 +1390,7 @@
     filterBankSelect.addEventListener("change", renderTable);
 
     // Inisialisasi aplikasi
+    applyAuthState();
     restoreDraftProgress();
     renderTable();
   </script>
