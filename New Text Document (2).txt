@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DATA CENTER KBIHU MIFTAHUL ULUM JEMBER</title>
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-dark: #093621;
+      --primary-light: #e8f5ee;
+      --accent: #c59b27;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --radius: 10px;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Running Text */
+    .running-text-bar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--primary-dark));
+      color: #fff;
+      border-bottom: 3px solid var(--accent);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 9px 0;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      font-size: 0.95rem;
+    }
+
+    .running-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 18s linear infinite;
+    }
+
+    .running-track:hover {
+      animation-play-state: paused;
+    }
+
+    .running-track span {
+      margin-right: 60px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Header */
+    header {
+      background-color: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #b7e4c7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .progress-info {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Form Grid */
+    .section-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 14px 0 10px;
+      padding-left: 8px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    label .req {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background-color: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.14);
+    }
+
+    input[readonly] {
+      background-color: #f3f4f6;
+      font-weight: 600;
+    }
+
+    /* Checklist Kelengkapan Data */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: #e5e7eb;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background-color: #d1d5db;
+    }
+
+    .btn-print {
+      background-color: var(--info);
+      color: #fff;
+    }
+
+    .btn-print:hover {
+      background-color: #1e40af;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background-color: #991b1b;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    /* Alert / Toast */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    /* Toolbar Data */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 380px;
+    }
+
+    .summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .pill {
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 0.85rem;
+    }
+
+    thead {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    tbody tr:hover {
+      background-color: var(--primary-light);
+    }
+
+    .doc-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      margin: 1px 2px 1px 0;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .doc-yes {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .doc-no {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .action-cell {
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Print Header (hidden on screen) */
+    .print-header {
+      display: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 768px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-title {
+        font-size: 1.12rem;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .action-cell button {
+        width: auto;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        font-size: 11pt;
+      }
+
+      .running-text-bar,
+      header,
+      #formCard,
+      .toolbar,
+      .btn-group,
+      .no-print,
+      th.no-print,
+      td.no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .print-header {
+        display: block;
+        text-align: center;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #000;
+      }
+
+      .print-header h1 {
+        font-size: 15pt;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .print-header p {
+        font-size: 10pt;
+        color: #333;
+      }
+
+      .table-responsive {
+        overflow: visible;
+        border: none;
+      }
+
+      table {
+        min-width: 0;
+        width: 100%;
+        font-size: 9pt;
+      }
+
+      thead {
+        background: #e5e7eb !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      th, td {
+        border: 1px solid #444;
+        padding: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 5. RUNNING TEKS -->
+  <div class="running-text-bar" aria-label="Running Teks KBIHU Miftahul Ulum Jember">
+    <div class="running-track">
+      <span>KBIHU MIFTAHUL ULUM JEMBER</span>
+      <span>KBIHU MIFTAHUL ULUM JEMBER</span>
+      <span>KBIHU MIFTAHUL ULUM JEMBER</span>
+      <span>KBIHU MIFTAHUL ULUM JEMBER</span>
+    </div>
+  </div>
+
+  <!-- 1. HEADER APLIKASI -->
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">DATA CENTER KBIHU MIFTAHUL ULUM JEMBER</div>
+        <div class="brand-subtitle">Sistem Pendataan Jamaah, Setoran Bank &amp; Kelengkapan Dokumen</div>
+      </div>
+      <div class="status-badge" id="draftStatus">
+        Progres tersimpan otomatis
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- FORM INPUT DATA & SIMPAN PROGRES -->
+    <section class="card" id="formCard">
+      <div class="card-header">
+        <h2 class="card-title" id="formTitle">Form Input Data Jamaah</h2>
+        <div class="progress-info" id="progressCounter">Terisi: 0 / 12 field utama</div>
+      </div>
+
+      <div id="alertBox" class="alert" role="alert"></div>
+
+      <form id="jamaahForm" novalidate>
+        <input type="hidden" id="editId" value="" />
+
+        <div class="section-label">Identitas &amp; Tanggal Pendaftaran</div>
+        <div class="grid">
+          <div class="form-group">
+            <label for="tglPendaftaran">Tanggal Pendaftaran <span class="req">*</span></label>
+            <input type="date" id="tglPendaftaran" name="tglPendaftaran" required />
+          </div>
+
+          <div class="form-group">
+            <label for="namaJamaah">Nama Jamaah <span class="req">*</span></label>
+            <input type="text" id="namaJamaah" name="namaJamaah" placeholder="Masukkan nama lengkap jamaah" required />
+          </div>
+
+          <div class="form-group">
+            <label for="tglLahir">Tanggal Lahir <span class="req">*</span></label>
+            <input type="date" id="tglLahir" name="tglLahir" required />
+          </div>
+
+          <div class="form-group">
+            <label for="umur">Umur (Tahun)</label>
+            <input type="number" id="umur" name="umur" min="0" max="130" placeholder="Otomatis dari tgl lahir" />
+          </div>
+        </div>
+
+        <div class="section-label">Alamat Lengkap Jamaah</div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="dusun">Dusun <span class="req">*</span></label>
+            <input type="text" id="dusun" name="dusun" placeholder="Contoh: Dusun Krajan" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rt">RT <span class="req">*</span></label>
+            <input type="text" id="rt" name="rt" placeholder="Contoh: 001" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rw">RW <span class="req">*</span></label>
+            <input type="text" id="rw" name="rw" placeholder="Contoh: 002" required />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 14px;">
+          <div class="form-group">
+            <label for="desa">Desa / Kelurahan <span class="req">*</span></label>
+            <input type="text" id="desa" name="desa" placeholder="Contoh: Sukorejo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="kecamatan">Kecamatan <span class="req">*</span></label>
+            <input type="text" id="kecamatan" name="kecamatan" placeholder="Contoh: Sumbersari" required />
+          </div>
+
+          <div class="form-group">
+            <label for="kabupaten">Kabupaten <span class="req">*</span></label>
+            <input type="text" id="kabupaten" name="kabupaten" value="Jember" required />
+          </div>
+        </div>
+
+        <div class="section-label">Bank Penerima Setoran Jamaah</div>
+        <div class="grid">
+          <div class="form-group">
+            <label for="namaBank">Nama Bank <span class="req">*</span></label>
+            <select id="namaBank" name="namaBank" required>
+              <option value="">-- Pilih Bank Penerima Setoran --</option>
+              <option value="Bank BSI (Bank Syariah Indonesia)">Bank BSI (Bank Syariah Indonesia)</option>
+              <option value="Bank Mandiri">Bank Mandiri</option>
+              <option value="Bank BRI">Bank BRI</option>
+              <option value="Bank BNI">Bank BNI</option>
+              <option value="Bank BCA">Bank BCA</option>
+              <option value="Bank Jatim">Bank Jatim</option>
+              <option value="Bank Muamalat">Bank Muamalat</option>
+              <option value="Bank Mega Syariah">Bank Mega Syariah</option>
+              <option value="Bank BTN">Bank BTN</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="noRekening">No. Rekening / Virtual Account (Opsional)</label>
+            <input type="text" id="noRekening" name="noRekening" placeholder="Contoh: 7123456789" />
+          </div>
+        </div>
+
+        <div class="section-label">Kelengkapan Data</div>
+        <div class="checklist-grid">
+          <label class="check-item">
+            <input type="checkbox" id="docKtp" name="docKtp" />
+            <span>KTP</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="docKk" name="docKk" />
+            <span>KK</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="docAktaLahir" name="docAktaLahir" />
+            <span>AKTA LAHIR</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="docSuratNikah" name="docSuratNikah" />
+            <span>SURAT NIKAH</span>
+          </label>
+        </div>
+
+        <!-- 7. INPUT DATA DAN SAVE + PRINT -->
+        <div class="btn-group">
+          <button type="submit" class="btn-primary" id="btnSave">Save Data Jamaah</button>
+          <button type="button" class="btn-secondary" id="btnResetDraft">Reset / Bersihkan Form</button>
+          <button type="button" class="btn-print" id="btnPrintAll">Print Semua Data</button>
+          <button type="button" class="btn-secondary" id="btnExportJson">Export Backup (JSON)</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- DAFTAR DATA JAMAAH TERSIMPAN -->
+    <section class="card" id="dataCard">
+      <div class="print-header">
+        <h1>DATA CENTER KBIHU MIFTAHUL ULUM JEMBER</h1>
+        <p id="printSubtitle">Rekapitulasi Data Pendaftaran Jamaah, Bank Setoran &amp; Kelengkapan Berkas</p>
+      </div>
+
+      <div class="card-header">
+        <h2 class="card-title">Daftar Data Jamaah Tersimpan</h2>
+        <div class="summary-pills">
+          <span class="pill" id="totalJamaahBadge">Total Jamaah: 0</span>
+          <span class="pill" id="lengkapBerkasBadge">Berkas Lengkap (4/4): 0</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="form-group search-box">
+          <input type="text" id="searchInput" placeholder="Cari nama, desa, kecamatan, atau bank..." />
+        </div>
+        <div class="form-group" style="min-width: 190px;">
+          <select id="filterBank">
+            <option value="">Semua Bank</option>
+            <option value="Bank BSI (Bank Syariah Indonesia)">Bank BSI</option>
+            <option value="Bank Mandiri">Bank Mandiri</option>
+            <option value="Bank BRI">Bank BRI</option>
+            <option value="Bank BNI">Bank BNI</option>
+            <option value="Bank BCA">Bank BCA</option>
+            <option value="Bank Jatim">Bank Jatim</option>
+            <option value="Bank Muamalat">Bank Muamalat</option>
+            <option value="Bank Mega Syariah">Bank Mega Syariah</option>
+            <option value="Bank BTN">Bank BTN</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Tgl Daftar</th>
+              <th>Nama Jamaah</th>
+              <th>Tgl Lahir / Umur</th>
+              <th>Alamat Lengkap</th>
+              <th>Bank Penerima Setoran</th>
+              <th>Kelengkapan Data</th>
+              <th class="no-print">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="jamaahTableBody">
+            <tr>
+              <td colspan="8" class="empty-state">Belum ada data jamaah tersimpan. Silakan isi form di atas lalu klik <strong>Save Data Jamaah</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_RECORDS_KEY = "kbihu_miftahul_ulum_jember_records_v1";
+    const STORAGE_DRAFT_KEY = "kbihu_miftahul_ulum_jember_draft_v1";
+
+    const form = document.getElementById("jamaahForm");
+    const editIdInput = document.getElementById("editId");
+    const formTitle = document.getElementById("formTitle");
+    const btnSave = document.getElementById("btnSave");
+    const btnResetDraft = document.getElementById("btnResetDraft");
+    const btnPrintAll = document.getElementById("btnPrintAll");
+    const btnExportJson = document.getElementById("btnExportJson");
+    const alertBox = document.getElementById("alertBox");
+    const draftStatus = document.getElementById("draftStatus");
+    const progressCounter = document.getElementById("progressCounter");
+
+    const tglPendaftaranInput = document.getElementById("tglPendaftaran");
+    const namaJamaahInput = document.getElementById("namaJamaah");
+    const tglLahirInput = document.getElementById("tglLahir");
+    const umurInput = document.getElementById("umur");
+    const dusunInput = document.getElementById("dusun");
+    const rtInput = document.getElementById("rt");
+    const rwInput = document.getElementById("rw");
+    const desaInput = document.getElementById("desa");
+    const kecamatanInput = document.getElementById("kecamatan");
+    const kabupatenInput = document.getElementById("kabupaten");
+    const namaBankInput = document.getElementById("namaBank");
+    const noRekeningInput = document.getElementById("noRekening");
+
+    const docKtpInput = document.getElementById("docKtp");
+    const docKkInput = document.getElementById("docKk");
+    const docAktaLahirInput = document.getElementById("docAktaLahir");
+    const docSuratNikahInput = document.getElementById("docSuratNikah");
+
+    const searchInput = document.getElementById("searchInput");
+    const filterBankSelect = document.getElementById("filterBank");
+    const tableBody = document.getElementById("jamaahTableBody");
+    const totalJamaahBadge = document.getElementById("totalJamaahBadge");
+    const lengkapBerkasBadge = document.getElementById("lengkapBerkasBadge");
+    const printSubtitle = document.getElementById("printSubtitle");
+
+    function showAlert(message, type = "success") {
+      alertBox.textContent = message;
+      alertBox.className = `alert show alert-${type}`;
+      clearTimeout(showAlert._timer);
+      showAlert._timer = setTimeout(() => {
+        alertBox.className = "alert";
+      }, 4000);
+    }
+
+    function calculateAge(birthDateStr, refDateStr = "") {
+      if (!birthDateStr) return "";
+      const birth = new Date(birthDateStr + "T00:00:00");
+      if (Number.isNaN(birth.getTime())) return "";
+
+      const ref = refDateStr ? new Date(refDateStr + "T00:00:00") : new Date();
+      if (Number.isNaN(ref.getTime())) return "";
+
+      let age = ref.getFullYear() - birth.getFullYear();
+      const monthDiff = ref.getMonth() - birth.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && ref.getDate() < birth.getDate())) {
+        age--;
+      }
+      return age >= 0 ? age : 0;
+    }
+
+    function getRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_RECORDS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        console.error("Gagal membaca data:", e);
+        return [];
+      }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
+    }
+
+    function getFormData() {
+      return {
+        id: editIdInput.value || "JM-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        tglPendaftaran: tglPendaftaranInput.value,
+        namaJamaah: namaJamaahInput.value.trim(),
+        tglLahir: tglLahirInput.value,
+        umur: umurInput.value !== "" ? Number(umurInput.value) : "",
+        dusun: dusunInput.value.trim(),
+        rt: rtInput.value.trim(),
+        rw: rwInput.value.trim(),
+        desa: desaInput.value.trim(),
+        kecamatan: kecamatanInput.value.trim(),
+        kabupaten: kabupatenInput.value.trim(),
+        namaBank: namaBankInput.value,
+        noRekening: noRekeningInput.value.trim(),
+        kelengkapan: {
+          ktp: docKtpInput.checked,
+          kk: docKkInput.checked,
+          aktaLahir: docAktaLahirInput.checked,
+          suratNikah: docSuratNikahInput.checked
+        },
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function updateProgressIndicator() {
+      const mainFields = [
+        tglPendaftaranInput.value,
+        namaJamaahInput.value.trim(),
+        tglLahirInput.value,
+        umurInput.value,
+        dusunInput.value.trim(),
+        rtInput.value.trim(),
+        rwInput.value.trim(),
+        desaInput.value.trim(),
+        kecamatanInput.value.trim(),
+        kabupatenInput.value.trim(),
+        namaBankInput.value
+      ];
+      const docsChecked = [
+        docKtpInput.checked,
+        docKkInput.checked,
+        docAktaLahirInput.checked,
+        docSuratNikahInput.checked
+      ].filter(Boolean).length;
+
+      const filledMain = mainFields.filter(Boolean).length;
+      const totalSteps = mainFields.length + 1; // +1 untuk kelompok kelengkapan data
+      const completedSteps = filledMain + (docsChecked > 0 ? 1 : 0);
+
+      progressCounter.textContent = `Progres pengisian: ${completedSteps} / ${totalSteps} bagian (Dokumen: ${docsChecked}/4)`;
+    }
+
+    // 8. SIMPAN PROGRES PENGINPUTAN DATA SECARA OTOMATIS
+    function saveDraftProgress() {
+      const draft = {
+        editId: editIdInput.value,
+        tglPendaftaran: tglPendaftaranInput.value,
+        namaJamaah: namaJamaahInput.value,
+        tglLahir: tglLahirInput.value,
+        umur: umurInput.value,
+        dusun: dusunInput.value,
+        rt: rtInput.value,
+        rw: rwInput.value,
+        desa: desaInput.value,
+        kecamatan: kecamatanInput.value,
+        kabupaten: kabupatenInput.value,
+        namaBank: namaBankInput.value,
+        noRekening: noRekeningInput.value,
+        docKtp: docKtpInput.checked,
+        docKk: docKkInput.checked,
+        docAktaLahir: docAktaLahirInput.checked,
+        docSuratNikah: docSuratNikahInput.checked
+      };
+      localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(draft));
+      updateProgressIndicator();
+
+      const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      draftStatus.textContent = `Progres tersimpan (${now})`;
+    }
+
+    function restoreDraftProgress() {
+      const today = new Date().toISOString().split("T")[0];
+      tglPendaftaranInput.value = today;
+
+      try {
+        const rawDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+        if (!rawDraft) {
+          updateProgressIndicator();
+          return;
+        }
+        const draft = JSON.parse(rawDraft);
+        editIdInput.value = draft.editId || "";
+        if (draft.tglPendaftaran) tglPendaftaranInput.value = draft.tglPendaftaran;
+        namaJamaahInput.value = draft.namaJamaah || "";
+        tglLahirInput.value = draft.tglLahir || "";
+        umurInput.value = draft.umur !== undefined && draft.umur !== "" ? draft.umur : calculateAge(draft.tglLahir, draft.tglPendaftaran);
+        dusunInput.value = draft.dusun || "";
+        rtInput.value = draft.rt || "";
+        rwInput.value = draft.rw || "";
+        desaInput.value = draft.desa || "";
+        kecamatanInput.value = draft.kecamatan || "";
+        kabupatenInput.value = draft.kabupaten || "Jember";
+        namaBankInput.value = draft.namaBank || "";
+        noRekeningInput.value = draft.noRekening || "";
+        docKtpInput.checked = Boolean(draft.docKtp);
+        docKkInput.checked = Boolean(draft.docKk);
+        docAktaLahirInput.checked = Boolean(draft.docAktaLahir);
+        docSuratNikahInput.checked = Boolean(draft.docSuratNikah);
+
+        if (editIdInput.value) {
+          formTitle.textContent = "Edit Data Jamaah";
+          btnSave.textContent = "Update Data Jamaah";
+        }
+      } catch (e) {
+        console.error("Gagal memulihkan progres:", e);
+      }
+
+      updateProgressIndicator();
+    }
+
+    function resetForm(clearStorageDraft = true) {
+      form.reset();
+      editIdInput.value = "";
+      formTitle.textContent = "Form Input Data Jamaah";
+      btnSave.textContent = "Save Data Jamaah";
+      tglPendaftaranInput.value = new Date().toISOString().split("T")[0];
+      kabupatenInput.value = "Jember";
+      umurInput.value = "";
+
+      if (clearStorageDraft) {
+        localStorage.removeItem(STORAGE_DRAFT_KEY);
+        draftStatus.textContent = "Form bersih & siap diisi";
+      }
+      updateProgressIndicator();
+    }
+
+    function validateForm(data) {
+      if (!data.tglPendaftaran) return "Tanggal Pendaftaran wajib diisi.";
+      if (!data.namaJamaah) return "Nama Jamaah wajib diisi.";
+      if (!data.tglLahir) return "Tanggal Lahir wajib diisi.";
+      if (!data.dusun) return "Dusun wajib diisi.";
+      if (!data.rt) return "RT wajib diisi.";
+      if (!data.rw) return "RW wajib diisi.";
+      if (!data.desa) return "Desa / Kelurahan wajib diisi.";
+      if (!data.kecamatan) return "Kecamatan wajib diisi.";
+      if (!data.kabupaten) return "Kabupaten wajib diisi.";
+      if (!data.namaBank) return "Silakan pilih Nama Bank penerima setoran jamaah.";
+      return "";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatDateId(dateStr) {
+      if (!dateStr) return "-";
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+
+    function renderDocsBadges(kelengkapan) {
+      const items = [
+        { label: "KTP", ok: Boolean(kelengkapan && kelengkapan.ktp) },
+        { label: "KK", ok: Boolean(kelengkapan && kelengkapan.kk) },
+        { label: "AKTA LAHIR", ok: Boolean(kelengkapan && kelengkapan.aktaLahir) },
+        { label: "SURAT NIKAH", ok: Boolean(kelengkapan && kelengkapan.suratNikah) }
+      ];
+      return items
+        .map(it => `<span class="doc-tag ${it.ok ? "doc-yes" : "doc-no"}">${it.label}: ${it.ok ? "Ada" : "Belum"}</span>`)
+        .join("");
+    }
+
+    function renderTable() {
+      const allRecords = getRecords();
+      const keyword = searchInput.value.trim().toLowerCase();
+      const bankFilter = filterBankSelect.value;
+
+      const filtered = allRecords.filter(rec => {
+        const matchesBank = !bankFilter || rec.namaBank === bankFilter;
+        const haystack = [
+          rec.namaJamaah,
+          rec.dusun,
+          rec.rt,
+          rec.rw,
+          rec.desa,
+          rec.kecamatan,
+          rec.kabupaten,
+          rec.namaBank,
+          rec.noRekening
+        ].join(" ").toLowerCase();
+        const matchesSearch = !keyword || haystack.includes(keyword);
+        return matchesBank && matchesSearch;
+      });
+
+      const lengkapCount = allRecords.filter(r =>
+        r.kelengkapan && r.kelengkapan.ktp && r.kelengkapan.kk && r.kelengkapan.aktaLahir && r.kelengkapan.suratNikah
+      ).length;
+
+      totalJamaahBadge.textContent = `Total Jamaah: ${allRecords.length}`;
+      lengkapBerkasBadge.textContent = `Berkas Lengkap (4/4): ${lengkapCount}`;
+      printSubtitle.textContent = `Dicetak pada: ${new Date().toLocaleString("id-ID")} | Total Data: ${filtered.length} Jamaah`;
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="empty-state">
+              ${allRecords.length === 0
+                ? "Belum ada data jamaah tersimpan. Silakan isi form di atas lalu klik <strong>Save Data Jamaah</strong>."
+                : "Tidak ada data yang cocok dengan pencarian atau filter bank."}
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = filtered.map((rec, idx) => {
+        const alamat = `Dsn. ${escapeHtml(rec.dusun)}, RT ${escapeHtml(rec.rt)} / RW ${escapeHtml(rec.rw)}, Ds. ${escapeHtml(rec.desa)}, Kec. ${escapeHtml(rec.kecamatan)}, Kab. ${escapeHtml(rec.kabupaten)}`;
+        const umurText = rec.umur !== "" && rec.umur !== undefined ? `${escapeHtml(rec.umur)} th` : "-";
+        const bankText = rec.noRekening
+          ? `${escapeHtml(rec.namaBank)}<br><small style="color:#4b5563;">No. Rek: ${escapeHtml(rec.noRekening)}</small>`
+          : escapeHtml(rec.namaBank);
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(formatDateId(rec.tglPendaftaran))}</td>
+            <td><strong>${escapeHtml(rec.namaJamaah)}</strong></td>
+            <td>${escapeHtml(formatDateId(rec.tglLahir))}<br><small style="color:#4b5563;">Umur: ${umurText}</small></td>
+            <td>${alamat}</td>
+            <td>${bankText}</td>
+            <td>${renderDocsBadges(rec.kelengkapan)}</td>
+            <td class="action-cell no-print">
+              <button type="button" class="btn-secondary btn-sm" onclick="editRecord('${rec.id}')">Edit</button>
+              <button type="button" class="btn-danger btn-sm" onclick="deleteRecord('${rec.id}')">Hapus</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    window.editRecord = function(id) {
+      const records = getRecords();
+      const target = records.find(r => r.id === id);
+      if (!target) return;
+
+      editIdInput.value = target.id;
+      tglPendaftaranInput.value = target.tglPendaftaran || "";
+      namaJamaahInput.value = target.namaJamaah || "";
+      tglLahirInput.value = target.tglLahir || "";
+      umurInput.value = target.umur !== "" && target.umur !== undefined ? target.umur : calculateAge(target.tglLahir, target.tglPendaftaran);
+      dusunInput.value = target.dusun || "";
+      rtInput.value = target.rt || "";
+      rwInput.value = target.rw || "";
+      desaInput.value = target.desa || "";
+      kecamatanInput.value = target.kecamatan || "";
+      kabupatenInput.value = target.kabupaten || "Jember";
+      namaBankInput.value = target.namaBank || "";
+      noRekeningInput.value = target.noRekening || "";
+
+      docKtpInput.checked = Boolean(target.kelengkapan && target.kelengkapan.ktp);
+      docKkInput.checked = Boolean(target.kelengkapan && target.kelengkapan.kk);
+      docAktaLahirInput.checked = Boolean(target.kelengkapan && target.kelengkapan.aktaLahir);
+      docSuratNikahInput.checked = Boolean(target.kelengkapan && target.kelengkapan.suratNikah);
+
+      formTitle.textContent = `Edit Data Jamaah: ${target.namaJamaah}`;
+      btnSave.textContent = "Update Data Jamaah";
+      saveDraftProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showAlert(`Data "${target.namaJamaah}" dimuat ke form untuk diedit.`, "success");
+    };
+
+    window.deleteRecord = function(id) {
+      const records = getRecords();
+      const target = records.find(r => r.id === id);
+      if (!target) return;
+
+      if (!confirm(`Yakin ingin menghapus data jamaah atas nama "${target.namaJamaah}"?`)) {
+        return;
+      }
+
+      const updated = records.filter(r => r.id !== id);
+      saveRecords(updated);
+      if (editIdInput.value === id) {
+        resetForm(true);
+      }
+      renderTable();
+      showAlert(`Data "${target.namaJamaah}" telah dihapus.`, "success");
+    };
+
+    // Event Listeners
+    tglLahirInput.addEventListener("change", () => {
+      const computed = calculateAge(tglLahirInput.value, tglPendaftaranInput.value);
+      if (computed !== "") {
+        umurInput.value = computed;
+      }
+      saveDraftProgress();
+    });
+
+    tglPendaftaranInput.addEventListener("change", () => {
+      if (tglLahirInput.value && !umurInput.dataset.manualEdited) {
+        const computed = calculateAge(tglLahirInput.value, tglPendaftaranInput.value);
+        if (computed !== "") umurInput.value = computed;
+      }
+      saveDraftProgress();
+    });
+
+    umurInput.addEventListener("input", () => {
+      umurInput.dataset.manualEdited = umurInput.value !== "" ? "true" : "";
+      saveDraftProgress();
+    });
+
+    form.querySelectorAll("input, select").forEach(el => {
+      if (el.id !== "tglLahir" && el.id !== "tglPendaftaran" && el.id !== "umur") {
+        el.addEventListener("input", saveDraftProgress);
+        el.addEventListener("change", saveDraftProgress);
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (umurInput.value === "" && tglLahirInput.value) {
+        umurInput.value = calculateAge(tglLahirInput.value, tglPendaftaranInput.value);
+      }
+
+      const data = getFormData();
+      const errorMsg = validateForm(data);
+      if (errorMsg) {
+        showAlert(errorMsg, "error");
+        return;
+      }
+
+      const records = getRecords();
+      const existingIndex = records.findIndex(r => r.id === data.id);
+      if (existingIndex >= 0) {
+        records[existingIndex] = data;
+        showAlert(`Data jamaah "${data.namaJamaah}" berhasil diperbarui.`, "success");
+      } else {
+        records.unshift(data);
+        showAlert(`Data jamaah "${data.namaJamaah}" berhasil disimpan.`, "success");
+      }
+
+      saveRecords(records);
+      umurInput.dataset.manualEdited = "";
+      resetForm(true);
+      renderTable();
+    });
+
+    btnResetDraft.addEventListener("click", () => {
+      if (confirm("Bersihkan isian form dan progres draf saat ini?")) {
+        umurInput.dataset.manualEdited = "";
+        resetForm(true);
+        showAlert("Form dan progres draf telah dibersihkan.", "success");
+      }
+    });
+
+    // 6. PRINT DATA
+    btnPrintAll.addEventListener("click", () => {
+      renderTable();
+      window.print();
+    });
+
+    btnExportJson.addEventListener("click", () => {
+      const records = getRecords();
+      const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `data-center-kbihu-miftahul-ulum-jember-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    searchInput.addEventListener("input", renderTable);
+    filterBankSelect.addEventListener("change", renderTable);
+
+    // Inisialisasi aplikasi
+    restoreDraftProgress();
+    renderTable();
+  </script>
+</body>
+</html>
