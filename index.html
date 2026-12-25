@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBIHU Miftahul Ulum — Sistem Pendataan Jamaah</title>
   <style>
+    #loginScreen {
+  max-width: 400px;
+  margin: 48px auto;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+#loginScreen input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.hidden { display: none !important; }
     :root {
       --hijau: #0f6b3e;
       --hijau-gelap: #094a2a;
@@ -94,6 +111,19 @@
   </style>
 </head>
 <body>
+  <div id="loginScreen">
+  <h2 style="margin-top:0;">Login Pengurus KBIHU</h2>
+  <form id="loginForm">
+    <label for="loginEmail">Email</label>
+    <input type="email" id="loginEmail" required placeholder="contoh@kbihu.local" />
+    <label for="loginPassword">Password</label>
+    <input type="password" id="loginPassword" required />
+    <button type="submit" class="btn-hijau" style="width:100%;">Masuk</button>
+    <div id="loginError" style="color:#b91c1c;margin-top:10px;font-size:13px;"></div>
+  </form>
+</div>
+
+<div id="appShell" class="hidden">
   <div class="container">
     <div class="header">
       <div>
@@ -104,8 +134,8 @@
         <button type="button" class="btn-emas" id="btnTambah">+ Tambah Jamaah</button>
         <button type="button" class="btn-putih" id="btnExport">Export CSV</button>
         <button type="button" class="btn-putih" id="btnCetak">Cetak Laporan</button>
-      </div>
-    </div>
+        <button type="button" id="btnLogout" class="btn-putih">Keluar</button>
+
 
     <div class="stats">
       <div class="card"><div class="stat-label">Total Jamaah</div><div class="stat-val" id="statTotal">0</div></div>
@@ -462,6 +492,48 @@
     });
 
     muatData();
+    const loginScreen = document.getElementById('loginScreen');
+const appShell = document.getElementById('appShell');
+const loginForm = document.getElementById('loginForm');
+const loginError = document.getElementById('loginError');
+const btnLogout = document.getElementById('btnLogout');
+
+async function syncAuthState() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) {
+    loginScreen.classList.add('hidden');
+    appShell.classList.remove('hidden');
+    if (typeof muatData === 'function') muatData();
+  } else {
+    appShell.classList.add('hidden');
+    loginScreen.classList.remove('hidden');
+  }
+}
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  loginError.textContent = '';
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    loginError.textContent = 'Login gagal: ' + error.message;
+    return;
+  }
+  await syncAuthState();
+});
+
+btnLogout.addEventListener('click', async () => {
+  await sb.auth.signOut();
+  await syncAuthState();
+});
+
+sb.auth.onAuthStateChange(() => {
+  syncAuthState();
+});
+
+syncAuthState();
   </script>
+      </div>
 </body>
 </html>
