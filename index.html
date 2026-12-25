@@ -424,7 +424,7 @@ function headersSupabase() {
         return;
       }
 
-     tbody.innerHTML = filtered.map((d, i) => {
+    tbody.innerHTML = filtered.map((d, i) => {
 
         const lp = d.jenis_kelamin === "Perempuan" ? "P" : "L";
         const pillClass = d.status_bayar === "Lunas" ? "pill" : "pill pill-warn";
