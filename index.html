@@ -424,27 +424,30 @@ function headersSupabase() {
         return;
       }
 
-    tbody.innerHTML = filtered.map((d, i) => {
+tbody.innerHTML = "";
+filtered.forEach((d, i) => {
+  const tr = document.createElement("tr");
+  const lp = d.jenis_kelamin === "Perempuan" ? "P" : "L";
+  const thn = d.tahun_berangkat ? `Thn. ${d.tahun_berangkat}` : "-";
+  tr.innerHTML = `
+    <td>${i + 1}</td>
+    <td><strong>${d.no_porsi || "-"}</strong><br><span style="color:#6b7280;font-size:12px;">${d.nik || "-"}</span></td>
+    <td><strong>${d.nama_lengkap || "-"}</strong></td>
+    <td>${lp}</td>
+    <td>${d.no_hp || "-"}<br><span style="color:#6b7280;font-size:12px;">${d.alamat || "-"}</span></td>
+    <td>${d.rombongan || "-"}<br><span style="color:#0f6b3e;font-weight:600;font-size:12px;">${thn}</span></td>
+    <td>${d.status_bimbingan || "Aktif"}</td>
+    <td><span class="${d.status_bayar === "Lunas" ? "pill" : "pill pill-warn"}">${d.status_bayar || "Belum Lunas"}</span></td>
+    <td class="col-aksi" style="white-space:nowrap;">
+      <button type="button" class="btn-abu btn-edit" data-id="${d.id}" style="padding:5px 8px;font-size:12px;">Edit</button>
+      <button type="button" class="btn-merah btn-hapus" data-id="${d.id}" data-nama="${d.nama_lengkap || ""}" style="padding:5px 8px;font-size:12px;">Hapus</button>
+    </td>
+  `;
+  tbody.appendChild(tr);
+});
+```[cite: 2, 6, 9, 12]
 
-        const lp = d.jenis_kelamin === "Perempuan" ? "P" : "L";
-        const pillClass = d.status_bayar === "Lunas" ? "pill" : "pill pill-warn";
-        return `
-          <tr>
-            <td>${i + 1}</td>
-            <td><strong>${escapeHtml(d.no_porsi)}</strong><br><span style="color:#6b7280;font-size:12px;">${escapeHtml(d.nik)}</span></td>
-            <td><strong>${escapeHtml(d.nama_lengkap)}</strong></td>
-            <td>${lp}</td>
-            <td>${escapeHtml(d.no_hp || "-")}<br><span style="color:#6b7280;font-size:12px;">${escapeHtml(d.alamat || "-")}</span></td>
-            <td>${escapeHtml(d.rombongan || "-")}<br><span style="color:#0f6b3e;font-weight:600;font-size:12px;">Thn. ${escapeHtml(d.tahun_berangkat || "-")}</span></td>
-            <td>${escapeHtml(d.status_bimbingan || "Aktif")}</td>
-            <td><span class="${pillClass}">${escapeHtml(d.status_bayar || "Belum Lunas")}</span></td>
-            <td class="col-aksi" style="white-space:nowrap;">
-              <button type="button" class="btn-abu btn-edit" data-id="${escapeHtml(d.id)}" style="padding:5px 8px;font-size:12px;">Edit</button>
-              <button type="button" class="btn-merah btn-hapus" data-id="${escapeHtml(d.id)}" data-nama="${escapeHtml(d.nama_lengkap)}" style="padding:5px 8px;font-size:12px;">Hapus</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
+Setelah di-*commit* dan di-*refresh* pakai `Ctrl + Shift + R`, **NO** (`1`), **NAMA LENGKAP** (`jaser`), dan **L/P** (`L`) akan langsung terlihat[cite: 2, 6, 14].
 
       document.getElementById("infoJumlah").textContent = `Menampilkan ${filtered.length} dari ${semuaData.length} jamaah`;
     }
