@@ -305,7 +305,16 @@ dialog label,
    function getTokenSupabase() {
   const langsung = localStorage.getItem("sb_access_token");
   if (langsung) return langsung;
-
+if (typeof AUTH_STORAGE_KEY !== "undefined") {
+    try {
+      const authRaw = localStorage.getItem(AUTH_STORAGE_KEY);
+      if (authRaw) {
+        const authParsed = JSON.parse(authRaw);
+        if (authParsed?.access_token) return authParsed.access_token;
+        if (authParsed?.session?.access_token) return authParsed.session.access_token;
+      }
+    } catch (_) {}
+  }
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (k && k.startsWith("sb-") && k.endsWith("-auth-token")) {
